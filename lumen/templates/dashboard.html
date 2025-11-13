@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Utilização - Lumen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="{{ url_for('index') }}" class="btn-voltar">← VOLTAR</a>
+    </aside>
+
+    <main class="conteudo">
+        <header>
+            <img src="{{ url_for('static', filename='imagens/lumen.png') }}" alt="Lumen Logo" class="dashboard-logo">
+            <h2>RELATÓRIO DE UTILIZAÇÃO</h2>
+        </header>
+
+        <section class="graficos-superiores">
+            <div class="grafico">
+                <canvas id="totalObjetos"></canvas>
+                <p>Total de objetos identificados</p>
+            </div>
+
+            <div class="grafico">
+                <canvas id="objetosMaisIdentificados"></canvas>
+                <p>Objetos mais identificados</p>
+            </div>
+
+            <div class="grafico">
+                <canvas id="taxaAcertos"></canvas>
+                <p>Taxa de acertos e erros do reconhecimento</p>
+            </div>
+        </section>
+
+        <section class="graficos-inferiores">
+            <div class="grafico">
+                <canvas id="reconhecimentosPorDia"></canvas>
+                <p>Número de reconhecimentos realizados por dia</p>
+            </div>
+
+            <div class="grafico">
+                <canvas id="tempoMedio"></canvas>
+                <p>Tempo médio diário</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // === DADOS DINÂMICOS DO FLASK/PYTHON (CORREÇÃO FINAL DE SINTAXE) ===
+        // Variáveis simples (Números)
+        const totalReconhecimentos = {{ total_reconhecimentos | default(2300) }};
+        const acertos = {{ acertos | default(95) }};
+        const erros = {{ erros | default(5) }};
+        
+        // CORREÇÃO: Usamos strings JSON puras como valor padrão para evitar a quebra do editor.
+        
+        // Correção para Objetos
+        const objetosDefault = '{"Garrafa": 30, "Celular": 20, "Cadeira": 15, "Livro": 10}'; // Adicionei um item para ter 4
+        const objetosData = JSON.parse('{{ objetos | default(objetosDefault) | tojson | safe }}');
+        
+        // Correção para Reconhecimentos por Dia
+        const reconhecimentosDefault = '[50, 70, 65, 90, 110, 95, 130]'; // 7 dias
+        const reconhecimentosDiaData = JSON.parse('{{ reconhecimentos_dia | default(reconhecimentosDefault) | tojson | safe }}');
+        
+        // Correção para Tempo Médio
+        const tempoMedioDefault = '[40, 35, 20, 5, 50, 60, 45]'; // 7 dias
+        const tempoMedioData = JSON.parse('{{ tempo_uso | default(tempoMedioDefault) | tojson | safe }}'); 
+        
+        
+        // Conversão dos dados de objetos para o Chart.js
+        const objetosLabels = Object.keys(objetosData);
+        const objetosValues = Object.values(objetosData);
+
+        
+        // === GRÁFICO 1: Total de objetos identificados (Doughnut) ===
+        const totalObjetosCtx = document.getElementById('totalObjetos');
+        new Chart(totalObjetosCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Total Identificado'],
+                datasets: [{
+                    data: [totalReconhecimentos],
+                    backgroundColor: ['#7D1D2B'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '80%',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { enabled: false },
+                    beforeDraw: (chart) => {
+                        const { width } = chart;
+                        const ctx = chart.ctx;
+                        ctx.restore();
+                        ctx.font = 'bold 20px Poppins';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillStyle = '#7D1D2B';
+                        const text = totalReconhecimentos.toString();
+                        const textX = Math.round((width - ctx.measureText(text).width) / 2);
+                        const textY = chart.chartArea.height / 2 + chart.chartArea.top;
+                        ctx.fillText(text, textX, textY);
+                        ctx.save();
+                    }
+                }
+            }
+        });
+
+        // === GRÁFICO 2: Objetos mais identificados (Pizza) ===
+        new Chart(document.getElementById('objetosMaisIdentificados'), {
+            type: 'pie',
+            data: {
+                labels: objetosLabels,
+                datasets: [{
+                    data: objetosValues,
+                    backgroundColor: ['#C94F6D', '#F09E8F', '#7D1D2B', '#E1566B', '#C4531C'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: '#3B0A0A' } }
+                }
+            }
+        });
+
+        // === GRÁFICO 3: Taxa de acertos e erros (Doughnut) ===
+        new Chart(document.getElementById('taxaAcertos'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Acertos', 'Erros'],
+                datasets: [{
+                    data: [acertos, erros],
+                    backgroundColor: ['#C94F6D', '#F5B7B1'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#3B0A0A' }
+                    },
+                    beforeDraw: (chart) => {
+                        const { width } = chart;
+                        const ctx = chart.ctx;
+                        ctx.restore();
+                        ctx.font = 'bold 20px Poppins';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillStyle = '#7D1D2B';
+                        const text = acertos.toString() + '%';
+                        const textX = Math.round((width - ctx.measureText(text).width) / 2);
+                        const textY = chart.chartArea.height / 2 + chart.chartArea.top;
+                        ctx.fillText(text, textX, textY);
+                        ctx.save();
+                    }
+                }
+            }
+        });
+
+        // === GRÁFICO 4: Reconhecimentos por dia (Barras Verticais) ===
+        new Chart(document.getElementById('reconhecimentosPorDia'), {
+            type: 'bar',
+            data: {
+                labels: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
+                datasets: [{
+                    label: 'Reconhecimentos',
+                    data: reconhecimentosDiaData,
+                    backgroundColor: '#C94F6D',
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { color: '#3B0A0A' } },
+                    y: { ticks: { color: '#3B0A0A' }, border: { dash: [5, 5] } }
+                }
+            }
+        });
+
+        // === GRÁFICO 5: Tempo médio diário (Barras Horizontais) ===
+        new Chart(document.getElementById('tempoMedio'), {
+            type: 'bar',
+            data: {
+                labels: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
+                datasets: [{
+                    label: 'Minutos',
+                    data: tempoMedioData,
+                    backgroundColor: '#E07B7B',
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { color: '#3B0A0A' } },
+                    y: { ticks: { color: '#3B0A0A' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

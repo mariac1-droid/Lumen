@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumen - A inteligência que dá voz à visão</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="menu">
+    <div class="btn-wrapper">
+    
+    <a href="/monitoramento" class="btn monitoramento">
+        <img src="static/imagens/monitoramentoicon.png" alt="Monitoramento Icone" class="btn-icon">
+        MONITORAMENTO
+    </a>
+
+    <a href="/dashboard" class="btn dashboard">
+        <img src="static/imagens/dashboardicon.png" alt="Dashboard Icone" class="btn-icon">
+        DASHBOARD
+    </a>
+
+    <a href="#sobre-nos" class="btn sobre-nos-btn">
+        <img src="static/imagens/sobrenosicon.png" alt="Sobre Nós Icone" class="btn-icon">
+        SOBRE NÓS
+    </a>
+
+</div>
+        </div>
+
+        <div class="main-content">
+            <img src="{{ url_for('static', filename='imagens/lumen.png') }}" alt="Lumen Logo" class="logo">
+            
+            <p class="sub">A inteligência que dá voz à visão.</p>
+            
+            <p class="resumo-projeto">
+                <strong>Lumen</strong> é uma solução de <strong>Inteligência Artificial</strong>
+                que utiliza a visão computacional para descrever objetos em voz,
+                auxiliando pessoas com baixa visão no dia a dia.
+            </p>
+
+            <img src="{{ url_for('static', filename='imagens/logo.png') }}" alt="Ícone Lumen" class="icon-img"> 
+            
+            <div class="corner-star">★</div> 
+        </div>
+    </div>
+
+    <section id="sobre-nos" class="sobre-nos-section">
+        <h2 class="sobre-nos-title">Sobre Nós</h2>
+        
+        <div class="sobre-nos-content">
+            <p>
+                Somos um grupo de estudantes de <strong>Análise e Desenvolvimento de Sistemas</strong> que acredita
+                que tecnologia boa é aquela que faz diferença de verdade. Nosso projeto nasceu da vontade
+                de ajudar pessoas com <strong>baixa visão</strong> a identificar objetos do dia a dia de forma simples e acessível.
+            </p>
+            <p>
+                Estamos desenvolvendo uma aplicação que usa <strong>Inteligência Artificial</strong> para reconhecer objetos
+                e descrevê-los em voz, tornando o uso fácil e prático para quem precisa.
+            </p>
+            <p>
+                Mais do que um trabalho do curso, esse projeto é uma forma de colocar em prática o que aprendemos
+                e usar a tecnologia pra algo <strong>útil, humano e inclusivo</strong>.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <img src="{{ url_for('static', filename='imagens/lumen.png') }}" alt="Lumen Logo" class="footer-logo">
+        <p><em>Todos os direitos reservados</em></p>
+    </footer>
+
+    <script>
+        // Rolagem suave para a seção "Sobre Nós"
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener("click", function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute("href")).scrollIntoView({
+                    behavior: "smooth"
+                });
+            });
+        });
+        
+    </script>
+</body>
+</html>

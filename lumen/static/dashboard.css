@@ -1,0 +1,234 @@
+/* --- Paleta de Cores e Fontes --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --vinho-escuro: #4C0000;
+    --vinho-medio: #8C0832;
+    --rosa-claro: #E1566B;
+    --laranja-terra: #C4531C;
+    --bege-claro: #F4E6D5;
+    --texto-escuro: #3B0A0A;
+}
+
+/* --- Configuração Geral --- */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    color: var(--texto-escuro);
+    background-color: var(--bege-claro);
+    display: flex; /* Define o layout principal (sidebar + conteúdo) */
+    min-height: 100vh;
+    /* Evita scroll horizontal indesejado em qualquer situação */
+    overflow-x: hidden; 
+}
+
+/* --------------------------------- */
+/* --- LAYOUT PADRÃO (DESKTOP) --- */
+/* --------------------------------- */
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 200px;
+    background-color: var(--vinho-medio);
+    padding: 20px;
+    box-shadow: 3px 0 10px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: fixed; /* Mantém a sidebar no lugar */
+    height: 100%;
+    z-index: 10;
+}
+
+.btn-voltar {
+    background-color: var(--laranja-terra);
+    color: var(--bege-claro);
+    text-decoration: none; 
+    border: none;
+    padding: 10px 15px; 
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1em;
+    transition: background-color 0.3s, transform 0.1s;
+    width: 80%; 
+    max-width: 150px; 
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn-voltar:hover {
+    background-color: var(--rosa-claro);
+    transform: translateY(-2px);
+}
+
+/* --- Conteúdo Principal --- */
+.conteudo {
+    flex-grow: 1;
+    margin-left: 200px; /* Cria o espaço para a sidebar */
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+/* --- Cabeçalho --- */
+header {
+    text-align: center;
+    margin-bottom: 50px;
+    border-bottom: 3px solid var(--vinho-escuro);
+    padding-bottom: 20px;
+}
+
+.dashboard-logo {
+    width: 150px; 
+    height: auto;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 1.4em;
+    color: var(--vinho-escuro);
+    font-weight: 300;
+    margin-top: 5px;
+}
+
+/* --- Seções de Gráficos (Desktop Padrão: 3 e 2 Colunas) --- */
+.graficos-superiores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.graficos-inferiores {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+/* --- Contêiner Individual do Gráfico --- */
+.grafico {
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Removido aspect-ratio aqui para que o Chart.js possa definir o tamanho */
+    /* Garante que o gráfico se ajuste ao espaço disponível */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Empurra o p para baixo */
+}
+
+.grafico:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* A canvas agora é flexível dentro do contêiner */
+/* O Chart.js geralmente gerencia o tamanho interno da canvas quando responsivo */
+.grafico canvas {
+    max-height: 250px; /* Definindo uma altura máxima para controle */
+    width: 100% !important; /* Força a largura total do container */
+    height: auto !important; /* Altura automática para manter proporção */
+}
+
+.grafico p {
+    text-align: center;
+    font-size: 1em;
+    color: var(--vinho-escuro);
+    font-weight: 600;
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid var(--bege-claro);
+}
+
+/* ======================================= */
+/* ====== RESPONSIVIDADE (MEDIA QUERIES) ====== */
+/* ======================================= */
+
+/* --- 1. Tablets e Laptops Menores (Máx. 1100px) --- */
+@media (max-width: 1100px) {
+    .graficos-superiores {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* --- 2. Celulares e Tablets Verticais (Máx. 800px) --- */
+@media (max-width: 800px) {
+    body {
+        flex-direction: column;
+    }
+    
+    /* SIDEBAR: Vira cabeçalho superior */
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative; 
+        padding: 15px 0;
+        flex-direction: row; 
+        justify-content: center;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* CONTEÚDO PRINCIPAL: Remove o margin lateral e ajusta o padding */
+    .conteudo {
+        margin-left: 0;
+        padding: 20px 15px; 
+    }
+
+    /* GRÁFICOS: Todos passam para uma única coluna */
+    .graficos-superiores,
+    .graficos-inferiores {
+        grid-template-columns: 1fr;
+        gap: 20px; 
+    }
+    
+    .grafico {
+        padding: 15px;
+        /* Redefinir para padrão, o Chart.js vai gerenciar o tamanho */
+        aspect-ratio: auto; 
+        min-height: 280px; /* Garante uma altura mínima razoável para o gráfico */
+    }
+    
+    .grafico canvas {
+        max-height: 200px; /* Limite de altura menor para celular */
+        margin-bottom: 10px; /* Espaço entre o gráfico e a legenda */
+    }
+
+    /* Ajustes no cabeçalho */
+    header {
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+    }
+
+    .dashboard-logo {
+        width: 100px; 
+    }
+
+    h2 {
+        font-size: 1.3em;
+    }
+    
+    .grafico p {
+        margin-top: 10px; /* Reduz margem superior em mobile */
+    }
+}
+
+/* --- Ajuste para Telas MUITO Pequenas (Máx. 450px) --- */
+@media (max-width: 450px) {
+    .grafico {
+        padding: 10px;
+        min-height: 250px;
+    }
+    .grafico canvas {
+        max-height: 180px;
+    }
+    .grafico p {
+        font-size: 0.9em;
+    }
+    h2 {
+        font-size: 1.1em;
+    }
+}

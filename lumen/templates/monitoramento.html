@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumen - Monitoramento</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> 
+    <link rel="stylesheet" href="{{ url_for('static', filename='monitoramento.css') }}">
+</head>
+<body class="monitoramento-page">
+
+    <div class="monitor-container">
+        
+        <div class="monitor-header">
+            <a href="/" class="btn-voltar">
+                <span class="arrow-icon">←</span> VOLTAR
+            </a>
+            <img src="{{ url_for('static', filename='lumen\static\logoiconbranca.png') }}" alt="Logo Lumen" class="header-logo">
+        </div>
+        
+
+        <div class="monitor-content">
+            
+            <div class="monitor-sidebar">
+                <h2 class="sidebar-title">TEMPO DE EXECUÇÃO</h2>
+                <p class="tempo">15 MIN 37 SEG</p>
+                
+                <a href="/dashboard" class="btn-relatorio">
+                    IR PARA RELATÓRIO COMPLETO
+                </a>
+            </div>
+
+            <div class="monitor-main">
+                <div class="camera-box">
+                    <span class="camera-icon">📷</span>
+                    <p class="camera-status">CÂMERA DESATIVADA</p>
+                </div>
+                
+                <div class="camera-controls">
+                    <button class="btn-ativar">ATIVE A CÂMERA</button>
+                    <button class="btn-desligar">DESLIGUE A CÂMERA</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
